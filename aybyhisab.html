@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>আমার দৈনন্দিন হিসাব</title>
+</head>
+<body>
+  <h1>দৈনন্দিন হিসাব</h1>
+  
+  <!-- আয় যোগ করার ফর্ম -->
+  <h2>আয় যোগ করুন</h2>
+  <input type="number" id="income" placeholder="আয়ের পরিমাণ">
+  <button onclick="addIncome()">যোগ করুন</button>
+  
+  <!-- ব্যয় যোগ করার ফর্ম -->
+  <h2>ব্যয় যোগ করুন</h2>
+  <input type="number" id="expense" placeholder="ব্যয়ের পরিমাণ">
+  <button onclick="addExpense()">যোগ করুন</button>
+  
+  <!-- ফলাফল দেখানো -->
+  <h2>সারাংশ</h2>
+  <p id="summary">এখনও কোনো হিসাব নেই।</p>
+  
+  <script>
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    function addIncome() {
+      let amount = parseFloat(document.getElementById("income").value);
+      totalIncome += amount;
+      updateSummary();
+    }
+
+    function addExpense() {
+      let amount = parseFloat(document.getElementById("expense").value);
+      totalExpense += amount;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      let balance = totalIncome - totalExpense;
+      document.getElementById("summary").innerText =
+        "মোট আয়: " + totalIncome + " | মোট ব্যয়: " + totalExpense + " | ব্যালেন্স: " + balance;
+    }
+  </script>
+</body>
+</html>

@@ -20,20 +20,31 @@
   <h2>সারাংশ</h2>
   <p id="summary">এখনও কোনো হিসাব নেই।</p>
   
+  
   <script>
-    let totalIncome = 0;
-    let totalExpense = 0;
+    let totalIncome = parseFloat(localStorage.getItem("income")) || 0;
+    let totalExpense = parseFloat(localStorage.getItem("expense")) || 0;
 
     function addIncome() {
       let amount = parseFloat(document.getElementById("income").value);
-      totalIncome += amount;
-      updateSummary();
+      if (!isNaN(amount)) {
+        totalIncome += amount;
+        localStorage.setItem("income", totalIncome);
+        updateSummary();
+      } else {
+        alert("আয়ের পরিমাণ লিখুন!");
+      }
     }
 
     function addExpense() {
       let amount = parseFloat(document.getElementById("expense").value);
-      totalExpense += amount;
-      updateSummary();
+      if (!isNaN(amount)) {
+        totalExpense += amount;
+        localStorage.setItem("expense", totalExpense);
+        updateSummary();
+      } else {
+        alert("ব্যয়ের পরিমাণ লিখুন!");
+      }
     }
 
     function updateSummary() {
@@ -41,6 +52,9 @@
       document.getElementById("summary").innerText =
         "মোট আয়: " + totalIncome + " | মোট ব্যয়: " + totalExpense + " | ব্যালেন্স: " + balance;
     }
+
+    // পেজ লোড হলে আগের ডাটা দেখানো
+    updateSummary();
   </script>
 </body>
 </html>
